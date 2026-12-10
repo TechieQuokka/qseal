@@ -1,0 +1,35 @@
+qseal - Getting Started Guide
+
+qseal lets you exchange files securely with your organization and other
+registered customers. All operations are post-quantum secure.
+
+STEP 1. Generate your key pair
+  $ qseal keygen
+  Your private key never leaves this machine.
+
+STEP 2. Request registration
+  $ qseal request --name alice --out alice.req
+  Send 'alice.req' to your administrator.
+
+STEP 3. Import your certificate and the organization key
+  $ qseal import org.pub
+  $ qseal import alice.cert
+  Both files are provided by your administrator.
+
+STEP 4. Check your status
+  $ qseal whoami
+
+STEP 5. Encrypt a file
+  $ qseal encrypt --to org report.pdf
+  Creates 'report.pdf.qseal', signed with your key.
+
+STEP 6. Decrypt a file
+  $ qseal decrypt reply.pdf.qseal
+  The sender's signature is verified before decryption.
+
+Security Notes:
+  - Never share files in your keystore (~/.qseal/identity).
+  - Encryption fails if the recipient's certificate is invalid or revoked.
+  - Decryption fails if the file was tampered with.
+
+Run 'qseal --help' for a list of commands.

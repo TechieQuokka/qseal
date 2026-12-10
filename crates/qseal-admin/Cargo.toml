@@ -1,0 +1,16 @@
+[package]
+name = "qseal-admin"
+description = "Post-quantum trust and key administration for qseal"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[dependencies]
+qseal-core.workspace = true
+qseal-cli-common.workspace = true
+clap.workspace = true
+anyhow.workspace = true
+serde.workspace = true
+serde_json.workspace = true

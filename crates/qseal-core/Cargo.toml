@@ -1,0 +1,23 @@
+[package]
+name = "qseal-core"
+description = "Post-quantum hybrid encryption, PKI and envelope format for qseal"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[dependencies]
+ml-kem.workspace = true
+ml-dsa.workspace = true
+x25519-dalek.workspace = true
+hkdf.workspace = true
+sha2.workspace = true
+chacha20poly1305.workspace = true
+rand.workspace = true
+zeroize.workspace = true
+serde.workspace = true
+postcard.workspace = true
+pem-rfc7468.workspace = true
+toml.workspace = true
+thiserror.workspace = true

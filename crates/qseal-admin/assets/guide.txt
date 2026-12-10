@@ -1,0 +1,36 @@
+qseal-admin - Administrator Guide
+
+qseal-admin manages organization keys and customer trust. Customers
+generate their own keys; you only certify their public keys.
+
+STEP 1. Initialize your organization
+  $ qseal-admin init --org "Acme Corp"
+  Creates root keys in ~/.qseal-admin. Back them up securely.
+
+STEP 2. Distribute the organization public key
+  $ qseal-admin export --out org.pub
+  Share 'org.pub' with all customers.
+
+STEP 3. Register a customer
+  $ qseal-admin register alice.req --out alice.cert
+  Verifies the request and issues a signed certificate.
+  Send 'alice.cert' back to the customer.
+
+STEP 4. Manage customers
+  $ qseal-admin list
+  $ qseal-admin revoke alice
+
+STEP 5. Exchange files
+  $ qseal-admin decrypt report.pdf.qseal
+  $ qseal-admin encrypt --to alice reply.pdf
+
+STEP 6. Rotate keys (periodically or on compromise)
+  $ qseal-admin rotate
+  Re-export 'org.pub' and redistribute it to customers.
+
+Security Notes:
+  - Keep ~/.qseal-admin offline or on encrypted storage.
+  - Verify a customer's identity out-of-band before registering.
+  - You cannot decrypt files exchanged between customers.
+
+Run 'qseal-admin --help' for a list of commands.
