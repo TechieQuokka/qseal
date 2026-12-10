@@ -36,6 +36,90 @@ qseal-admin decrypt report.pdf.qseal
 
 Run `qseal --guide` or `qseal-admin --guide` for a step-by-step walkthrough.
 
+## Try It in 5 Minutes
+
+Copy and paste each block in order. Everything happens in a throwaway folder;
+your real keystores (`~/.qseal`, `~/.qseal-admin`) are not touched.
+
+### 0. Prepare a sandbox
+
+```sh
+mkdir -p ~/qseal-demo && cd ~/qseal-demo
+alias admin='qseal-admin -k ./admin'
+alias alice='qseal -k ./alice'
+alias bob='qseal -k ./bob'
+echo "quarterly numbers" > report.txt
+```
+
+### 1. [Admin] Create the organization
+
+```sh
+admin init --org "Acme Corp"
+```
+
+Expected: `Initialized organization 'Acme Corp'`
+
+### 2. [Alice] Create keys and a registration request
+
+```sh
+alice keygen
+alice request --name alice          # creates alice.req
+```
+
+Expected: `Created registration request for 'alice'`
+
+### 3. [Admin] Register Alice and publish the bundle
+
+```sh
+admin register alice.req            # creates alice.cert
+admin export                        # creates org.pub
+```
+
+Expected: `Registered customer 'alice'` and `Customers:    1 active, 0 revoked`
+
+### 4. [Alice] Import the bundle and certificate
+
+```sh
+alice import org.pub alice.cert
+alice whoami
+```
+
+Expected: `Certificate:  active (expires ...)`
+
+### 5. [Alice → Admin] Send an encrypted file
+
+```sh
+alice encrypt --to org report.txt   # creates report.txt.qseal
+admin decrypt report.txt.qseal -o from-alice.txt
+cat from-alice.txt
+```
+
+Expected: `quarterly numbers`
+
+### 6. (Optional) Add Bob and exchange between customers
+
+```sh
+bob keygen && bob request --name bob
+admin register bob.req && admin export      # re-export after every change
+alice import org.pub && bob import org.pub bob.cert
+alice encrypt --to bob report.txt -o for-bob.qseal
+bob decrypt for-bob.qseal -o from-alice-to-bob.txt
+cat from-alice-to-bob.txt
+```
+
+Expected: `quarterly numbers`
+
+### 7. Clean up
+
+```sh
+cd ~ && rm -rf ~/qseal-demo
+unalias admin alice bob
+```
+
+> In real use the admin and each customer run on **different machines** and
+> exchange `*.req`, `*.cert`, `org.pub` and `*.qseal` files (email, chat, USB).
+> Here they share one folder, so no copying is needed.
+
 ## Workflow: Who Does What
 
 qseal is used by **two parties taking turns**. Private keys are generated on
